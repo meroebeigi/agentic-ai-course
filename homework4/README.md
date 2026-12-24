@@ -2,7 +2,7 @@
 
 [ReDI Aarhus assignment](https://github.com/ReDI-Aarhus/Agentic-AI/tree/main/classes/04-llm-applications-structured-output/homework)
 
-I used Azure OpenAI for all three exercises. The code also accepts a standard OpenAI configuration.
+The exercises support Groq, Azure OpenAI and OpenAI.
 
 ## 1. Text classification
 
@@ -14,7 +14,7 @@ I used Azure OpenAI for all three exercises. The code also accepts a standard Op
 | Email routing | 12/12 | 100% |
 | Game chat moderation | 20/20 | 100% |
 
-These results come from one live batch run. Reviews 7, 9 and 10 were classified as negative. The course labels were positive, neutral and positive. Review 10 describes switching puppy food and mentions unpleasant side effects, which may explain the disagreement.
+These results come from the original Azure OpenAI run. A separate Groq run matched 6/10 reviews, 12/12 emails and 20/20 chat messages. In the Azure run, reviews 7, 9 and 10 were classified as negative. The course labels were positive, neutral and positive. Review 10 describes switching puppy food and mentions unpleasant side effects, which may explain the disagreement.
 
 The JSON examples come from the linked course homework. I kept the first ten reviews used by the starter (Kenneth12/productreviewsentiment) and included every email and chat example to cover all departments and both moderation outcomes.
 
@@ -28,6 +28,13 @@ Run `python chatbot.py`. Give the chatbot a practice number, then ask it to reca
 
 ## Run locally
 
-Install dependencies with `python -m pip install -r requirements.txt`. Set `COURSE_ENV_FILE` to your private dotenv file or create an ignored `.env` here. Set `OPENAI_API_KEY` and either `OPENAI_MODEL` for OpenAI or both `OPENAI_ENDPOINT` (Azure v1 URL) and `AZURE_OPENAI_DEPLOYMENT` for Azure. Use a deployment that supports structured outputs and sampling settings.
+Install dependencies with `python -m pip install -r requirements.txt`. Set `COURSE_ENV_FILE` to your private dotenv file or create an ignored `.env` here. For OpenAI, set `OPENAI_API_KEY` and either `OPENAI_MODEL` for OpenAI or both `OPENAI_ENDPOINT` (Azure v1 URL) and `AZURE_OPENAI_DEPLOYMENT` for Azure. Use a deployment that supports structured outputs and sampling settings.
 
 Run `python exercise1.py` or double-click **Run Homework 4.cmd** on Windows to run both exercises and optionally start the chatbot. Live calls use API quota. To read saved results without making requests, open the notebook on GitHub.
+
+
+## Groq setup
+
+Set `GROQ_API_KEY` in your private dotenv file. The Windows launcher uses Documents/class4/.env when no local file or COURSE_ENV_FILE is set. For notebooks, set COURSE_ENV_FILE before starting Jupyter or use a local ignored .env file.
+
+Groq is selected when its key is present. The default model is `openai/gpt-oss-20b`. Set `GROQ_MODEL` to change it or `COURSE_PROVIDER=openai` to use your OpenAI configuration. The OpenAI client connects to Groq through its compatible endpoint.

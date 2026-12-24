@@ -11,7 +11,7 @@ def chat():
         if not message:
             continue
         history.append({"role": "user", "content": message})
-        answer, _, _ = complete(history, max_completion_tokens=300)
+        answer, _, _ = complete(history, max_completion_tokens=1024)
         history.append({"role": "assistant", "content": answer})
         print("Tutor >", answer)
 

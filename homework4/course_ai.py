@@ -1,4 +1,4 @@
-"""Shared OpenAI configuration. No credentials are stored in the notebook."""
+"""Shared Groq and OpenAI configuration. No credentials are stored in the notebook."""
 import os
 from pathlib import Path
 from functools import lru_cache
@@ -16,9 +16,18 @@ def connection():
     def setting(key):
         return os.getenv(key) or values.get(key)
 
-    key = setting("OPENAI_API_KEY")
-    endpoint = setting("OPENAI_ENDPOINT")
-    model = setting("AZURE_OPENAI_DEPLOYMENT") if endpoint else setting("OPENAI_MODEL")
+    groq_key = setting("GROQ_API_KEY") or setting("GROQ_KEY")
+    provider = (setting("COURSE_PROVIDER") or ("groq" if groq_key else "openai")).lower()
+    if provider == "groq":
+        key = groq_key
+        endpoint = "https://api.groq.com/openai/v1"
+        model = setting("GROQ_MODEL") or "openai/gpt-oss-20b"
+    elif provider == "openai":
+        key = setting("OPENAI_API_KEY")
+        endpoint = setting("OPENAI_ENDPOINT")
+        model = setting("AZURE_OPENAI_DEPLOYMENT" if endpoint else "OPENAI_MODEL")
+    else:
+        raise ValueError("Choose groq or openai for COURSE_PROVIDER.")
     if not key or not model:
         raise RuntimeError("Check your private .env file and model settings.")
     options = {"base_url": endpoint.rstrip("/") + "/"} if endpoint else {}
@@ -27,6 +36,8 @@ def connection():
 
 def complete(messages, **settings):
     client, model = connection()
+    if model.startswith("openai/gpt-oss"):
+        settings["reasoning_effort"] = "low"
     try:
         result = client.chat.completions.create(model=model, messages=messages, **settings)
     except Exception as error:
