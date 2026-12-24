@@ -1,0 +1,33 @@
+[
+  {
+    "company": "vestas",
+    "question": "What was Vestas' revenue in 2024?",
+    "answer": "Vestas’ revenue in 2024 was EUR 17,295m.\nSources: pages 10",
+    "retrieved": [
+      10,
+      13,
+      93,
+      157
+    ]
+  },
+  {
+    "company": "vestas",
+    "question": "And how many employees did it have at year-end in FTEs?",
+    "answer": "Vestas had 35,100 employees at year-end 2024 (FTEs).\nSources: pages 11, 106, 189",
+    "retrieved": [
+      11,
+      106,
+      189
+    ]
+  },
+  {
+    "company": "novo",
+    "question": "Which diabetes treatment categories does Novo Nordisk mention in 2024?",
+    "answer": "Novo Nordisk mentions these diabetes treatment categories in 2024: insulins, GLP-1s, and other therapeutic compounds for diabetes treatment.\nSources: pages 110",
+    "retrieved": [
+      8,
+      75,
+      110
+    ]
+  }
+]
