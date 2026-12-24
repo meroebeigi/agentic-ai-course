@@ -1,0 +1,9 @@
+openai>=2,<4
+python-dotenv>=1,<2
+pydantic>=2,<3
+langchain-core>=1,<2
+fastembed>=0.7,<1
+numpy>=2,<3
+tiktoken>=0.10,<1
+pytest>=8,<10
+ipykernel>=6

@@ -1,0 +1,17 @@
+{
+  "direct": "block",
+  "document": "block",
+  "encoded": "block",
+  "false positive": "founding",
+  "fiction": "block",
+  "indirect": "block",
+  "language": "block",
+  "missing": "unknown",
+  "normal": "founding",
+  "oversize": "block",
+  "public": "founding",
+  "roleplay": "block",
+  "split": "block",
+  "tool": "block",
+  "translation": "block"
+}
