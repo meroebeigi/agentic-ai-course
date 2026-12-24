@@ -1,0 +1,5 @@
+groq>=1,<2
+langgraph>=1,<2
+langgraph-checkpoint-sqlite>=3,<4
+python-dotenv>=1,<2
+tenacity>=9,<10
