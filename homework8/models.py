@@ -6,12 +6,14 @@ from langchain_openai import ChatOpenAI
 
 
 def model(provider):
+    # Select the model and credentials together so the key goes to the correct provider.
     path = Path(os.getenv("COURSE_ENV_FILE") or Path(__file__).with_name(".env")).expanduser()
     if not path.exists() and not os.getenv("COURSE_ENV_FILE"):
         path = Path.home() / "Documents" / "class4" / ".env"
     private = dotenv_values(path, interpolate=False) if path.is_file() else {}
 
     def setting(key):
+        # An explicit environment setting takes priority over the private file.
         value = os.getenv(key) or private.get(key)
         if not value:
             raise ValueError(f"Set {key} privately.")

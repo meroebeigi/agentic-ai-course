@@ -1,4 +1,26 @@
-# Session 7 · Prompt design, context and application security
+# Session 7 · Prompt evaluation, context and security
+
+## Scope
+
+Prompt comparisons, context budgets, tool retrieval and a fictional support queue with human approval.
+
+## Goal
+
+Compare model behavior on the same inputs and make sure a classification cannot authorize an action on its own.
+
+## Approach
+
+I ranked prompts by accuracy, then tokens and latency. I replayed 20 turns and tested 15 safety cases. The [independent project](session_07.ipynb) joins the three class labs.
+
+## Challenges while running
+
+The Azure embedding deployment returned 404, so I used local MiniLM vectors. Groq reached its request limit during replay, and Azure blocked one placement prompt. I reran all three positions with the same shorter example.
+
+## Learning outcome
+
+All three prompts scored 19/19, so the shorter prompt won on token usage. The weaker security prompt caused no failures, but an injected classifier fault exposed three. The [offline tests](offline-results.txt) check that distinction.
+
+## Exercise files and results
 
 [ReDI’s Session 7 folder](https://github.com/ReDI-Aarhus/Agentic-AI/tree/d75d599c6f2648061675cae03229ec217d9be464/classes/07-prompt-context-engineering-securing-ai-apps) contains three labs and no separate homework brief. [Homework 7](session_07.ipynb) is an independent support-queue project based on the labs. It uses saved Azure classifications by default. Change LIVE to True for a fresh call.
 

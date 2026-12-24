@@ -1,20 +1,31 @@
-# agentic-ai-course
-Exercises and homework for ReDI School Aarhus Agentic AI System Development.
+# Agentic AI coursework · ReDI School Aarhus
 
-## Homework
+I built this collection to learn how a Python program can choose tools, remember a conversation and answer questions from documents. Each session includes commented code, examples and a README describing the goal, approach, execution challenges and learning outcomes.
 
-- [Session 1 notebook](homework1/session_01.ipynb)
-- [Session 2 notebook](homework2/session_02.ipynb)
-- [Session 3 notebook](homework3/session_03.ipynb) and [input image](homework3/session_03_input.png)
-- [Session 4 homework](homework4/) and [model parameter notebook](homework4/exercise2.ipynb)
-- [Session 5 multi-tool agents](homework5/) and [notebook](homework5/session_05.ipynb)
-- [Session 6 research assistant](homework6/) and [completed notebook](homework6/session_06.ipynb)
-- [Session 7 independent support project](homework7/session_07.ipynb) and [setup](homework7/)
-- [Session 8 independent report assistant](homework8/session_08.ipynb) and [setup](homework8/)
+## Sessions
+
+| Session | What I built | What I checked |
+| --- | --- | --- |
+| [1 · Python foundations](homework1/) | Rule-based assistant and local tools | Priority order, invalid inputs and conversation history |
+| [2 · Object-oriented programming](homework2/) | Coffee shop, library and gym models | Stock limits, inheritance and CSV round trips |
+| [3 · Environments and APIs](homework3/) | File exercises, chat requests and image recognition | Python isolation, authentication and image input |
+| [4 · Structured output](homework4/) | Three classifiers and a chatbot | Label accuracy, missing predictions and token limits |
+| [5 · Tools and agents](homework5/) | Customer support and fictional application reviews | Tool selection, return boundaries and missing skill lookups |
+| [6 · Persistent memory](homework6/) | Multi-agent assistant using simulated research | Restart recovery, separate threads and retry limits |
+| [7 · Prompt evaluation](homework7/) | Support routing and simulated approval | 19 ticket labels, a 20-turn replay and 15 safety cases |
+| [8 · Retrieval](homework8/) | Annual report assistant | Company changes, units and PDF page references |
+
+Sessions 7 and 8 include independent practice projects because the course provided classroom labs without separate homework briefs. The original course materials are in [ReDI’s repository](https://github.com/ReDI-Aarhus/Agentic-AI/tree/main/classes).
+
+## Reading and reproducing results
+
+Open the notebooks on GitHub to inspect saved examples without using API quota. The [Session 5 notebook](homework5/session_05.ipynb) includes recorded observations and an optional live demonstration. For local checks, see the saved runs for [Session 1](homework1/offline-results.txt), [Session 5](homework5/offline-results.txt), [Session 6](homework6/offline-results.txt), [Session 7](homework7/offline-results.txt) and [Session 8](homework8/offline-results.txt). [Conversation examples](homework6/results/conversations.json) and [report vectors](homework8/results/) are available separately.
+
+Use the requirements and run instructions in each session folder. Live examples may produce different results as models and service limits change. Keep credentials in an ignored local dotenv file and set `COURSE_ENV_FILE` to its path. Never paste credentials into notebook cells or outputs.
 
 ## In-class exercises
 
-These completed notebooks adapt exercises from [ReDI School Aarhus, Agentic AI](https://github.com/ReDI-Aarhus/Agentic-AI/tree/d75d599c6f2648061675cae03229ec217d9be464/classes). All seventeen notebooks include saved results. Session 3 has no separate classroom notebook in the source repository.
+These completed notebooks adapt exercises from [ReDI School Aarhus, Agentic AI](https://github.com/ReDI-Aarhus/Agentic-AI/tree/d75d599c6f2648061675cae03229ec217d9be464/classes). All 17 classroom notebooks include saved results. Session 3 has no separate classroom notebook in the source repository.
 
 | Session | Class materials |
 | --- | --- |

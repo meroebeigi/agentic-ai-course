@@ -1,4 +1,26 @@
-# Homework 5 · Multi-tool agents
+# Session 5 · Agents, tool calls and structured reviews
+
+## Scope
+
+A TechBuy support assistant, a fictional application screener and a conversation-memory exercise.
+
+## Goal
+
+Verify that the model calls the right tools and bases its answer on their results.
+
+## Approach
+
+I connected each tool result to its call ID. The [messages lab](code/lecture-5%20-%20messages-and-structured-output.ipynb) compares response formats. The [tools lab](code/lecture-5%20-%20tools.ipynb) checks arithmetic, food orders and study plans.
+
+## Challenges while running
+
+One run listed HTML and CSS but looked up only HTML. Another attempted a tool call during final formatting. I added a check for missing skills and passed the collected evidence into a separate structured review step.
+
+## Learning outcome
+
+I learned to inspect the tool trace alongside the answer. A plausible reply can hide a skipped lookup. The [offline tests](offline-results.txt) also cover the return cutoff and unknown orders.
+
+## Exercise files and results
 
 [Course assignment](https://github.com/ReDI-Aarhus/Agentic-AI/tree/main/classes/05-langchain-langgraph-tools-agents/homework) · [Notebook and observations](session_05.ipynb)
 

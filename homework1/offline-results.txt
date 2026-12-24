@@ -1,0 +1,19 @@
+$ python session_01.py
+
+name: str
+date_of_birth: str
+age: int
+is_paid_member: bool
+membership_price: float
+A0 passed! You correctly used str, int, bool, and float.
+A1 passed!
+A2 passed!
+A3 passed!
+A4 passed!
+A5 passed!
+B1 passed!
+B2 passed!
+B3 passed!
+B4 passed! You just built your first (extremely simple) agent.
+Sam: 120.00
+All Session 1 checks passed.

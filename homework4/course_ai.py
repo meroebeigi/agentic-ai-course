@@ -10,10 +10,12 @@ ROOT = Path(__file__).resolve().parent
 
 @lru_cache
 def connection():
+    # Reuse one client and pair its endpoint with credentials for the chosen provider.
     path = Path(os.getenv("COURSE_ENV_FILE") or ROOT / ".env").expanduser()
     values = dotenv_values(path, interpolate=False)
 
     def setting(key):
+        # An explicit environment setting takes priority over the private file.
         return os.getenv(key) or values.get(key)
 
     groq_key = setting("GROQ_API_KEY") or setting("GROQ_KEY")
@@ -35,6 +37,7 @@ def connection():
 
 
 def complete(messages, **settings):
+    # Report a safe status if a request fails, without printing provider details.
     client, model = connection()
     if model.startswith("openai/gpt-oss"):
         settings["reasoning_effort"] = "low"

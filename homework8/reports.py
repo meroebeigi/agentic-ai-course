@@ -18,15 +18,18 @@ MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 @lru_cache
 def encoder():
+    # Load the local embedding model once per Python process.
     from fastembed import TextEmbedding
     return TextEmbedding(MODEL, threads=4)
 
 
 class LocalVectors(Embeddings):
     def embed_documents(self, texts):
+        # Convert model arrays to the list format expected by LangChain.
         return [v.tolist() for v in encoder().embed(texts, batch_size=24)]
 
     def embed_query(self, text):
+        # Use the same encoder for questions and documents so their vectors are comparable.
         return self.embed_documents([text])[0]
 
 
@@ -35,6 +38,7 @@ embeddings = LocalVectors()
 
 @lru_cache
 def pages(name):
+    # Keep the original PDF page order and refresh extracted text when the source changes.
     CACHE.mkdir(exist_ok=True)
     file = CACHE / (name + ".pdf")
     if not file.exists():
@@ -49,11 +53,13 @@ def pages(name):
 
 
 def split(docs):
+    # Overlap chunks so a sentence near an edge can appear with its surrounding context.
     return RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200).split_documents(docs)
 
 
 class ReportIndex:
     def __init__(self, chunks):
+        # Tie the cache to both the embedding model and the ordered text.
         self.chunks = chunks
         texts = [doc.page_content for doc in chunks]
         digest = hashlib.sha256((MODEL + json.dumps(texts)).encode()).hexdigest()[:20]
@@ -64,16 +70,19 @@ class ReportIndex:
         self.matrix /= np.maximum(np.linalg.norm(self.matrix, axis=1, keepdims=True), 1e-12)
 
     def similarity_search_with_score(self, query, k=3):
+        # Normalize the query before the dot product so the scores are cosine similarities.
         q = np.array(embeddings.embed_query(query))
         scores = self.matrix @ (q / np.linalg.norm(q))
         return [(self.chunks[i], float(scores[i])) for i in np.argsort(-scores)[:k]]
 
     def similarity_search(self, query, k=3):
+        # Discard scores only when the caller needs documents alone.
         return [doc for doc, score in self.similarity_search_with_score(query, k)]
 
 
 @lru_cache
 def index(name):
+    # Reuse an index for repeated questions about the same company.
     return ReportIndex(split(pages(name)))
 
 

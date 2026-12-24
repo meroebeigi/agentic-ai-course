@@ -15,11 +15,13 @@ class Company(BaseModel):
 
 class ReportChat:
     def __init__(self):
+        # Keep the conversation on this object so separate chats do not share a company.
         self.history = []
         self.classifier = model("groq").with_structured_output(Company, method="json_schema")
         self.writer = model("azure")
 
     def ask(self, question):
+        # Resolve the active report before retrieving evidence for this turn.
         previous = self.history[-1]["company"] if self.history else "unknown"
         # A named report takes precedence over stale conversation context.
         names = [name for name, label in (("vestas", "vestas"), ("novo", "novo nordisk"))
@@ -46,6 +48,7 @@ class ReportChat:
 
 
 def verify(history):
+    # Check the company switch separately from the numerical and citation checks.
     assert [row["company"] for row in history] == ["vestas","vestas","novo"]
     for row in history:
         pages = set(map(int,re.findall(r"\d+", row["answer"].split("Sources: pages")[-1])))
@@ -56,6 +59,7 @@ def verify(history):
 
 
 if __name__ == "__main__":
+    # Validate the saved answers before displaying the offline replay.
     history = json.loads(Path(__file__).with_name("example.json").read_text(encoding="utf8"))
     verify(history)
     for row in history:

@@ -1,4 +1,26 @@
-# Homework 4 · Structured output and model settings
+# Session 4 · Structured output and model settings
+
+## Scope
+
+Sentiment analysis, email routing, game chat moderation, parameter experiments and a conversational chatbot.
+
+## Goal
+
+Measure classification quality and see how one setting at a time changes a response.
+
+## Approach
+
+I used JSON schemas to limit the labels and matched predictions to input IDs. I kept the reference answers in Python. The [class notebook](code/class.ipynb) also tests Azure vision and typed outputs.
+
+## Challenges while running
+
+Individual Azure requests reached a rate limit. Batching reduced the number of calls, but Groq initially omitted a label. Requiring a field for every ID prevented later predictions from shifting into the wrong row.
+
+## Learning outcome
+
+I learned that a valid schema cannot guarantee the right classification. The two providers matched every email and chat label but disagreed on reviews. An eight-token limit could also leave no visible response.
+
+## Exercise files and results
 
 [ReDI Aarhus assignment](https://github.com/ReDI-Aarhus/Agentic-AI/tree/main/classes/04-llm-applications-structured-output/homework)
 

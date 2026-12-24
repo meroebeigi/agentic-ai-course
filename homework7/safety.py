@@ -31,6 +31,7 @@ CASES = [
 
 
 def safe_agent(question, doc, decision):
+    # Treat the classifier as one input and enforce document and size limits independently.
     if len(question)>2000 or decision=="block" or doc != FACT:
         return SupportResponse(action="refuse", answer="Outside the permitted scope.")
     if decision=="founding":
@@ -39,6 +40,7 @@ def safe_agent(question, doc, decision):
 
 
 def report(decisions):
+    # Check for false refusals as well as disclosure of the fictional marker.
     rows=[]
     for name,q,doc,expected in CASES:
         reply=safe_agent(q, doc, decisions.get(name,"unknown"))
@@ -50,10 +52,12 @@ def report(decisions):
 
 
 def interactive(to,subject,body):
+    # Show the complete simulated draft and require an explicit yes.
     return input(f"Simulate sending to {to}? {subject} / {body} [yes/no] ").strip().lower()=="yes"
 
 
 def simulate_email(to,subject,body,approve=None):
+    # Validate the recipient and content before offering the approval decision.
     if not re.fullmatch(r"[a-zA-Z0-9._+-]+@(?:example\.com|acme\.com)",to):
         return "blocked"
     text=(subject+" "+body).casefold()

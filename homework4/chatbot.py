@@ -3,6 +3,7 @@ from course_ai import complete
 
 
 def chat():
+    # Keep both sides of each turn in memory until the user exits.
     history = []
     while True:
         message = input("You > ").strip()

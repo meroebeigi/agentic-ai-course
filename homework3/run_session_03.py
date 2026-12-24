@@ -9,6 +9,7 @@ from dotenv import dotenv_values
 
 root = Path(__file__).resolve().parent
 os.chdir(root)
+# Load only the course variables needed by the live cells.
 config = dotenv_values(os.getenv("COURSE_ENV_FILE") or root / ".env", interpolate=False)
 for key in ("OPENAI_API_KEY", "OPENAI_ENDPOINT", "AZURE_OPENAI_DEPLOYMENT", "OPENAI_MODEL", "GROQ_API_KEY", "GROQ_KEY", "GROQ_MODEL", "GROQ_COMPARE_MODELS"):
     if config.get(key):
@@ -16,6 +17,7 @@ for key in ("OPENAI_API_KEY", "OPENAI_ENDPOINT", "AZURE_OPENAI_DEPLOYMENT", "OPE
 
 # A deterministic PNG fixture for the notebook's image recognition exercise.
 def chunk(tag, data):
+    # A PNG chunk stores the data length and a checksum for the tag and data.
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
 
 png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 256, 256, 8, 2, 0, 0, 0))

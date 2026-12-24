@@ -2,6 +2,7 @@ from course_ai import complete
 
 system_prompt = "You are a strict math tutor. Do not answer questions unrelated to Mathematics."
 prompt = "What is the area of denmark"
+# Keep the question fixed and change one parameter per trial.
 trials = [
     ("Baseline", 0.2, 1.0, 512),
     ("Higher temperature", 0.9, 1.0, 512),

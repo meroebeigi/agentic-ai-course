@@ -1,6 +1,7 @@
 from research import ask, saved, preference
 
 if __name__ == "__main__":
+    # Reuse thread A for the follow-up, then check an unrelated topic in B.
     preference("demo", "brief")
     for name, question in [("A", "Explain LangGraph memory"),
                            ("A", "Summarize that in one sentence."),

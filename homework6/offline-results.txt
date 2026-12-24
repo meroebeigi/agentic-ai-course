@@ -1,0 +1,6 @@
+$ python test_research.py
+
+Temporary failure - 3 attempt(s) - Simulated research
+Permanent error - 1 attempt(s) - Please enter a nonempty research question.
+Retry limit - 3 attempt(s) - Lookup unavailable after three attempts. Please try later.
+Invalid citation rejected.

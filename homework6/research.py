@@ -25,6 +25,7 @@ class ResearchState(TypedDict, total=False):
 
 
 def preference(user, style=None):
+    # Store only the preferred style under a user key, independent of chat threads.
     with sqlite3.connect(PROFILES) as db:
         db.execute("CREATE TABLE IF NOT EXISTS profiles (user TEXT PRIMARY KEY, style TEXT)")
         if style is not None:
@@ -53,6 +54,7 @@ KNOWLEDGE_BASE = {
 
 def search_mock_knowledge(query: str) -> list[str]:
     """Offline demonstration data; not a live fact-checking/search engine."""
+    # Match only the fixed classroom topics so an unrelated query returns no evidence.
     query = query.lower()
     findings = []
     for keyword, facts in KNOWLEDGE_BASE.items():
@@ -75,10 +77,12 @@ transient = (TemporarySearchError, APIConnectionError, RateLimitError, InternalS
 @retry(retry=retry_if_exception_type(transient), stop=stop_after_attempt(3),
        wait=wait_exponential(multiplier=1, max=4), reraise=True)
 def attempt(function, *args):
+    # Limit the entire operation to three attempts, including the first call.
     return function(*args)
 
 
 def supervisor_node(state):
+    # Clear stale results and expand only recognized follow-ups with the preceding question.
     question = state["question"].strip()
     query = question
     if state.get("history") and re.match(r"^(explain that|summarize that|tell me more)\b", question, re.I):
@@ -87,6 +91,7 @@ def supervisor_node(state):
 
 
 def research_agent(state, lookup=search_mock_knowledge):
+    # The writer needs to distinguish an empty search from a failed lookup.
     update = {"route": state["route"] + ["research"]}
     try:
         if not state["question"].strip():
@@ -100,6 +105,7 @@ def research_agent(state, lookup=search_mock_knowledge):
 
 
 def groq_write(prompt):
+    # Disable SDK retries so the outer retry policy controls the total attempts.
     path = Path(os.getenv("COURSE_ENV_FILE") or ".env").expanduser()
     if not path.exists() and not os.getenv("COURSE_ENV_FILE"):
         path = Path.home() / "Documents" / "class4" / ".env"
@@ -120,6 +126,7 @@ def groq_write(prompt):
 
 
 def writer_agent(state, write=groq_write):
+    # Skip generation when evidence is missing and validate references before saving the reply.
     evidence = state["evidence"]
     answer = state["problem"] or "Insufficient evidence in the simulated course material."
     history = state.get("history", [])
@@ -142,6 +149,7 @@ def writer_agent(state, write=groq_write):
 
 
 def build(saver, lookup=search_mock_knowledge, write=groq_write):
+    # Inject lookup and writing functions so offline tests follow the same graph as live calls.
     graph = StateGraph(ResearchState)
     graph.add_node("supervisor", supervisor_node)
     graph.add_node("research", lambda state: research_agent(state, lookup))
@@ -154,15 +162,18 @@ def build(saver, lookup=search_mock_knowledge, write=groq_write):
 
 
 def thread(name):
+    # Reusing an ID resumes that conversation’s checkpoint.
     return {"configurable": {"thread_id": name}}
 
 
 def ask(question, name="A", user="student"):
+    # Open the same database for each turn so a restart can resume the conversation.
     with SqliteSaver.from_conn_string(str(DB)) as saver:
         app = build(saver)
         return app.invoke({"question": question, "style": preference(user)}, thread(name))
 
 
 def saved(name):
+    # Read the last checkpoint without adding another conversation turn.
     with SqliteSaver.from_conn_string(str(DB)) as saver:
         return build(saver).get_state(thread(name)).values

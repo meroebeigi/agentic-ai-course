@@ -5,6 +5,7 @@ from reports import index
 
 
 def retrieve_docs(name, question, k=4):
+    # Prioritize exact table headings when semantic search misses financial figures.
     store = index(name)
     query = question.lower()
     patterns = {
@@ -25,6 +26,7 @@ def retrieve_docs(name, question, k=4):
 
 
 def cited(llm, question, docs):
+    # Accept a source only if its page was among the passages supplied to the model.
     pages = {d.metadata["page"] for d in docs}
     context = "\n\n".join(f"[Page {d.metadata['page']}] {d.page_content}" for d in docs)
     system_prompt = (

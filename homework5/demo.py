@@ -19,10 +19,12 @@ applications = [
 
 
 def calls(history):
+    # Collect the tool requests across all turns, including chained calls.
     return [call for msg in history for call in getattr(msg, "tool_calls", [])]
 
 
 def run():
+    # Check tool selection as well as the final answer so a guess cannot pass the test.
     llm = model()
     for i, (question, expected, value) in enumerate(cases):
         history = support(llm, question)

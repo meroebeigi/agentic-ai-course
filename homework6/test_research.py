@@ -3,6 +3,7 @@ from unittest.mock import Mock
 from langgraph.checkpoint.memory import InMemorySaver
 
 def check_failures():
+    # Mock each failure sequence to check both the attempt count and the final fallback.
     facts = search_mock_knowledge("memory")
     for title, effects, count, expected in [
         ("Temporary failure", [TemporarySearchError(), TemporarySearchError(), facts], 3, "Simulated research"),

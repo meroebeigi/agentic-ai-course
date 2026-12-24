@@ -1,0 +1,18 @@
+$ python assistant.py
+
+What was Vestas' revenue in 2024?
+Vestas’ revenue in 2024 was EUR 17,295m.
+Sources: pages 10
+https://www.vestas.com/content/dam/vestas-com/global/en/investor/reports-and-presentations/financial/2024/fy-2024/Vestas%20Annual%20Report%202024.pdf.coredownload.inline.pdf
+
+And how many employees did it have at year-end in FTEs?
+Vestas had 35,100 employees at year-end 2024 (FTEs).
+Sources: pages 11, 106, 189
+https://www.vestas.com/content/dam/vestas-com/global/en/investor/reports-and-presentations/financial/2024/fy-2024/Vestas%20Annual%20Report%202024.pdf.coredownload.inline.pdf
+
+Which diabetes treatment categories does Novo Nordisk mention in 2024?
+Novo Nordisk mentions these diabetes treatment categories in 2024: insulins, GLP-1s, and other therapeutic compounds for diabetes treatment.
+Sources: pages 110
+https://www.novonordisk.com/content/dam/nncorp/global/en/investors/irmaterial/annual_report/2025/novo-nordisk-annual-report-2024.pdf
+
+Offline replay passed.

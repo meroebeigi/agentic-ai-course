@@ -1,0 +1,80 @@
+[
+  {
+    "example": 1,
+    "route": [
+      "supervisor",
+      "research",
+      "writer"
+    ],
+    "turns": [
+      {
+        "question": "Explain LangGraph memory",
+        "answer": "Simulated research\nLangGraph stores conversation context in a **stateful graph** that tracks nodes and edges as the dialogue progresses[1].  \nA **checkpointer** can persist this graph state, allowing a thread to be resumed later[2].  \nWhen checkpoints are **thread‑scoped**, the same conversation can continue seamlessly across sessions[3].  \nIf you need to keep **cross‑thread user preferences**, you must manage a separate store or database, since the graph itself only handles thread‑specific state[4].\n\nCourse evidence\n[1] LangGraph models workflows as stateful graphs of nodes and edges.\n[2] A checkpointer can persist graph state for a conversation thread.\n[3] Thread-scoped checkpoints support continuing the same conversation.\n[4] Cross-thread user preferences require a separately managed store or database."
+      },
+      {
+        "question": "Summarize that in one sentence.",
+        "answer": "Simulated research\nLangGraph memory persists conversation state via a checkpointer, enabling thread‑scoped checkpoints for ongoing dialogues while cross‑thread user preferences are stored separately [1] [2] [3] [4].\n\nCourse evidence\n[1] LangGraph models workflows as stateful graphs of nodes and edges.\n[2] A checkpointer can persist graph state for a conversation thread.\n[3] Thread-scoped checkpoints support continuing the same conversation.\n[4] Cross-thread user preferences require a separately managed store or database."
+      }
+    ]
+  },
+  {
+    "example": 2,
+    "route": [
+      "supervisor",
+      "research",
+      "writer"
+    ],
+    "turns": [
+      {
+        "question": "What is the population of Mars?",
+        "answer": "Insufficient evidence in the simulated course material."
+      }
+    ]
+  },
+  {
+    "example": 3,
+    "route": [
+      "supervisor",
+      "research",
+      "writer"
+    ],
+    "turns": [
+      {
+        "question": "Explain LangGraph memory",
+        "answer": "Insufficient evidence in the simulated course material."
+      }
+    ]
+  },
+  {
+    "example": 4,
+    "route": [
+      "supervisor",
+      "research",
+      "writer"
+    ],
+    "turns": [
+      {
+        "question": "Explain LangGraph memory",
+        "answer": "Simulated research\nLangGraph stores conversation context in a **stateful graph** that tracks nodes and edges as the dialogue progresses[1].  \nA **checkpointer** can persist this graph state, allowing a thread to be resumed later[2].  \nWhen checkpoints are scoped to a thread, the same conversation can continue seamlessly[3].  \nHowever, preferences that span multiple threads must be kept in a separate store or database, because they aren’t part of the thread‑specific graph[4].\n\nCourse evidence\n[1] LangGraph models workflows as stateful graphs of nodes and edges.\n[2] A checkpointer can persist graph state for a conversation thread.\n[3] Thread-scoped checkpoints support continuing the same conversation.\n[4] Cross-thread user preferences require a separately managed store or database."
+      },
+      {
+        "question": "Summarize that in one sentence.",
+        "answer": "Simulated research\nLangGraph memory persists conversation state via a checkpointer, enabling thread‑scoped checkpoints for ongoing dialogues while cross‑thread user preferences are stored separately [1] [2] [3] [4].\n\nCourse evidence\n[1] LangGraph models workflows as stateful graphs of nodes and edges.\n[2] A checkpointer can persist graph state for a conversation thread.\n[3] Thread-scoped checkpoints support continuing the same conversation.\n[4] Cross-thread user preferences require a separately managed store or database."
+      }
+    ]
+  },
+  {
+    "example": 5,
+    "route": [
+      "supervisor",
+      "research",
+      "writer"
+    ],
+    "turns": [
+      {
+        "question": "What is the population of Mars?",
+        "answer": "Insufficient evidence in the simulated course material."
+      }
+    ]
+  }
+]

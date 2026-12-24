@@ -11,9 +11,11 @@ from pydantic import BaseModel, Field
 
 
 def model():
+    # Select the model and credentials together so the key goes to the correct provider.
     private = dotenv_values(os.getenv("COURSE_ENV_FILE") or Path(__file__).with_name(".env"),
                             interpolate=False)
     def setting(key):
+        # An explicit environment setting takes priority over the private file.
         return os.getenv(key) or private.get(key)
 
     groq_key = setting("GROQ_API_KEY") or setting("GROQ_KEY")
@@ -38,6 +40,7 @@ def model():
 @tool
 def check_order_status(order_id: str) -> str:
     """Look up a TechBuy order by ID."""
+    # Normalize the identifier so casing and surrounding spaces do not affect a lookup.
     orders = {
         "ORD-001": "Shipped — arriving April 18",
         "ORD-002": "Processing — expected to ship April 16",
@@ -50,6 +53,7 @@ def check_order_status(order_id: str) -> str:
 @tool
 def check_return_eligibility(product_name: str, days_since_purchase: int) -> str:
     """Check a product against the inclusive 30-day return policy."""
+    # Day 30 still qualifies, but a negative elapsed time is invalid.
     if days_since_purchase < 0:
         return "Please check the purchase date."
     decision = "eligible" if days_since_purchase <= 30 else "not eligible"
@@ -59,12 +63,14 @@ def check_return_eligibility(product_name: str, days_since_purchase: int) -> str
 @tool
 def get_store_hours() -> str:
     """Return TechBuy's opening hours for the whole week."""
+    # Return the exact weekly schedule so the assistant has no hours to infer.
     return "Monday–Friday: 9:00–18:00, Saturday: 10:00–16:00, Sunday: Closed"
 
 
 @tool
 def check_skill_demand(skill: str) -> str:
     """Look up one technology in the fictional exercise demand list."""
+    # Normalize the lookup but keep the caller’s spelling in the reply.
     high_demand = {"python", "react", "aws", "kubernetes", "langchain", "sql"}
     level = "HIGH" if skill.strip().lower() in high_demand else "normal"
     return f"{skill} is in {level} demand"
@@ -80,6 +86,7 @@ class ApplicationReview(BaseModel):
 
 def execute(reply, history, tools):
     """Match each requested tool with its result using the call ID."""
+    # The call ID links each tool result to the request that produced it.
     history.append(reply)
     for call in reply.tool_calls:
         result = tools[call["name"]].invoke(call["args"])
@@ -87,6 +94,7 @@ def execute(reply, history, tools):
 
 
 def support(llm, question, previous=()):
+    # Copy the previous conversation so a follow-up cannot change the original test fixture.
     tools = {t.name: t for t in (check_order_status, check_return_eligibility, get_store_hours)}
     prompt = ("You are a friendly, professional TechBuy electronics support representative. "
               "Use tools for order, return and hours questions. Convert weeks to days. "
@@ -104,6 +112,7 @@ def support(llm, question, previous=()):
 
 
 def review(llm, application):
+    # Compare reported skills with actual lookups and request any that the first round missed.
     history = [SystemMessage(
         "You are a tech hiring assistant in a fictional classroom exercise. "
         "Call check_skill_demand once for each named technology in one batch. "

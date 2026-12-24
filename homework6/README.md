@@ -1,4 +1,26 @@
-# Homework 6 · Multi-agent research assistant
+# Session 6 · Multi-agent research and persistent memory
+
+## Scope
+
+Supervisor routing, retrieval, writing, retries, human approval and SQLite checkpoints. The evidence comes from simulated course material.
+
+## Goal
+
+Resume a conversation after restarting Python while keeping unrelated conversations separate.
+
+## Approach
+
+A supervisor clears stale state, a researcher selects facts and a Groq writer cites them. The [class labs](code/) compare a fixed pipeline with specialist routing, approval and memory. The [saved conversations](results/conversations.json) show the classroom runs, including an early fallback. The [example preferences](results/preferences.json) show which style each demonstration profile used.
+
+## Challenges while running
+
+Groq sometimes returned full-width citation brackets. I normalized them before checking source numbers. A fresh interpreter reopened the same checkpoint to verify persistence. The [failure tests](offline-results.txt) distinguish temporary outages from invalid input.
+
+## Learning outcome
+
+I learned that a thread checkpoint restores a conversation, while a separate profile table can share a preference. Valid citation numbers still need a factual check.
+
+## Exercise files and results
 
 [Completed notebook with test outputs and architecture notes](session_06.ipynb) · [Course assignment](https://github.com/ReDI-Aarhus/Agentic-AI/blob/main/classes/06-agents-multi-agent-memory/homework/lecture6_homework_research_assistant.ipynb)
 
