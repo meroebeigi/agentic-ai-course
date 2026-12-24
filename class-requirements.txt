@@ -1,0 +1,10 @@
+langchain>=1.7,<2
+langchain-openai>=1.7,<2
+langgraph>=1.2,<2
+groq>=1,<2
+openai>=2,<4
+python-dotenv>=1,<2
+pydantic>=2,<3
+tenacity>=9,<10
+pillow>=10
+ipykernel>=6
